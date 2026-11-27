@@ -1,29 +1,39 @@
 ---
 import { withBase } from '../lib/urls';
-import Icon from '../components/Icon.astro';
+import {
+  BrushCleaning,
+  BuildingComplex as Building2,
+  House,
+  Images,
+  Mail,
+  MapPin,
+  Phone,
+  Tag,
+} from '@lucide/astro';
 import BrandLogo from '../components/BrandLogo.astro';
 interface Props {
   activeNav: string;
 }
 const { activeNav } = Astro.props;
 const links = [
-  { key: 'home', href: '/', label: 'Главная', icon: 'home' },
-  { key: 'uslugi', href: '/uslugi/', label: 'Услуги', icon: 'sparkle' },
-  { key: 'ceny', href: '/ceny/', label: 'Цены', icon: 'award' },
+  { key: 'home', href: '/', label: 'Главная', icon: House },
+  { key: 'uslugi', href: '/uslugi/', label: 'Услуги', icon: BrushCleaning },
+  { key: 'ceny', href: '/ceny/', label: 'Цены', icon: Tag },
   {
     key: 'o-kompanii',
     href: '/o-kompanii/',
     label: 'О компании',
-    icon: 'shield',
+    icon: Building2,
   },
   {
     key: 'nashi-raboty',
     href: '/nashi-raboty/',
     label: 'Наши работы',
-    icon: 'leaf',
+    icon: Images,
   },
-  { key: 'kontakty', href: '/kontakty/', label: 'Контакты', icon: 'phone' },
+  { key: 'kontakty', href: '/kontakty/', label: 'Контакты', icon: MapPin },
 ] as const;
+const drawerIconProps = { size: 22, 'stroke-width': 1.5, 'aria-hidden': true };
 const isCompanyGroup = [
   'o-kompanii',
   'sertifikaty',
@@ -124,48 +134,54 @@ const isCompanyGroup = [
 
   <nav class="navbar__drawer-nav">
     {
-      links.map((l) => (
-        <>
-          <a class="navbar__drawer-item" href={withBase(l.href)}>
-            <span class="navbar__drawer-item-icon">
-              <span class="svg-icon">
-                <Icon name={l.icon} />
-              </span>
-            </span>
-            <span class="navbar__drawer-item-label">{l.label}</span>
-            <svg
-              class="navbar__drawer-item-arrow"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <polyline points="9 18 15 12 9 6" />
-            </svg>
-          </a>
-        </>
+      links.map(({ key, href, label, icon: DrawerIcon }) => (
+        <a
+          class="navbar__drawer-item"
+          href={withBase(href)}
+          aria-current={
+            key === activeNav
+              ? 'page'
+              : key === 'o-kompanii' && isCompanyGroup
+                ? 'true'
+                : undefined
+          }
+        >
+          <span class="navbar__drawer-item-icon">
+            <DrawerIcon {...drawerIconProps} />
+          </span>
+          <span class="navbar__drawer-item-label">{label}</span>
+          <svg
+            class="navbar__drawer-item-arrow"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </a>
       ))
     }
   </nav>
 
   <div class="navbar__drawer-sub">
     <a class="navbar__drawer-sub-item" href="tel:+74959337496">
-      <span class="navbar__drawer-sub-icon"
-        ><span class="svg-icon"><Icon name="phone" /></span></span
-      >
+      <span class="navbar__drawer-sub-icon">
+        <Phone {...drawerIconProps} />
+      </span>
       <span class="navbar__drawer-sub-text">
         <span class="navbar__drawer-sub-meta">Телефон</span>
         <span class="navbar__drawer-sub-label">+7 (495) 933-74-96</span>
       </span>
     </a>
     <a class="navbar__drawer-sub-item" href="mailto:info@classicag.ru">
-      <span class="navbar__drawer-sub-icon"
-        ><span class="svg-icon"><Icon name="mail" /></span></span
-      >
+      <span class="navbar__drawer-sub-icon">
+        <Mail {...drawerIconProps} />
+      </span>
       <span class="navbar__drawer-sub-text">
         <span class="navbar__drawer-sub-meta">Почта</span>
         <span class="navbar__drawer-sub-label">info@classicag.ru</span>
