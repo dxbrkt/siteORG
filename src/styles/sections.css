@@ -1410,26 +1410,34 @@
 }
 
 .contact-sidebar {
+  --contact-sidebar-gap: 26px;
   background: var(--color-bg-alt);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
   padding: clamp(16px, 4vw, 32px);
   display: flex;
   flex-direction: column;
-  gap: 26px;
+  gap: var(--contact-sidebar-gap);
 }
 
 .contact-sidebar__item {
+  position: relative;
   display: flex;
   align-items: flex-start;
   gap: 14px;
 }
 
+.contact-sidebar__item + .contact-sidebar__item::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(var(--contact-sidebar-gap) / -2);
+  border-top: 1px solid var(--color-border);
+}
+
 .contact-sidebar__icon {
   width: 40px;
   height: 40px;
-  border-radius: 10px;
-  background: var(--color-green-wash);
   color: var(--color-primary-deep);
   display: flex;
   align-items: center;
@@ -1446,7 +1454,7 @@
 }
 
 .contact-sidebar__item a,
-.contact-sidebar__item span {
+.contact-sidebar__item > div > span {
   color: var(--color-heading);
   font-size: 15px;
   line-height: 1.6;

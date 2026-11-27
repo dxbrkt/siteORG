@@ -1,8 +1,10 @@
 ---
+import { Clock, FileText, Mail, MapPin, Phone } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Icon from '../components/Icon.astro';
 import { SERVICES } from '../data/services';
 import { office, officeMapUrl, officeMapEmbedUrl } from '../data/office';
+
+const contactIconProps = { size: 22, 'stroke-width': 1.5, 'aria-hidden': true };
 ---
 
 <BaseLayout
@@ -109,7 +111,7 @@ import { office, officeMapUrl, officeMapEmbedUrl } from '../data/office';
       <aside class="fade-up contact-sidebar">
         <div class="contact-sidebar__item">
           <span class="contact-sidebar__icon"
-            ><span class="svg-icon"><Icon name="phone" /></span></span
+            ><Phone {...contactIconProps} /></span
           >
           <div>
             <strong>Телефон</strong>
@@ -119,7 +121,7 @@ import { office, officeMapUrl, officeMapEmbedUrl } from '../data/office';
 
         <div class="contact-sidebar__item">
           <span class="contact-sidebar__icon"
-            ><span class="svg-icon"><Icon name="mail" /></span></span
+            ><Mail {...contactIconProps} /></span
           >
           <div>
             <strong>Электронная почта</strong>
@@ -129,7 +131,7 @@ import { office, officeMapUrl, officeMapEmbedUrl } from '../data/office';
 
         <div class="contact-sidebar__item">
           <span class="contact-sidebar__icon"
-            ><span class="svg-icon"><Icon name="pin" /></span></span
+            ><MapPin {...contactIconProps} /></span
           >
           <div>
             <strong>Адрес офиса</strong>
@@ -143,7 +145,7 @@ import { office, officeMapUrl, officeMapEmbedUrl } from '../data/office';
 
         <div class="contact-sidebar__item">
           <span class="contact-sidebar__icon"
-            ><span class="svg-icon"><Icon name="clock" /></span></span
+            ><Clock {...contactIconProps} /></span
           >
           <div>
             <strong>Режим работы</strong>
@@ -155,7 +157,7 @@ import { office, officeMapUrl, officeMapEmbedUrl } from '../data/office';
 
         <div class="contact-sidebar__item">
           <span class="contact-sidebar__icon"
-            ><span class="svg-icon"><Icon name="shield" /></span></span
+            ><FileText {...contactIconProps} /></span
           >
           <div>
             <strong>Реквизиты</strong>
