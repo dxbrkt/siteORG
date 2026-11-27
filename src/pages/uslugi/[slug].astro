@@ -190,24 +190,23 @@ const related = SERVICES.filter((s) => s.slug !== service.slug).slice(0, 3);
         {
           service.gallery.slice(0, 3).map((img) => (
             <>
-              <figure
+              <button
+                type="button"
                 class="photo-card js-lightbox-item"
                 data-src={imageAsset(img.src).src}
                 data-caption={img.caption}
-                tabindex="0"
-                role="button"
               >
-                <div class="photo-card__img">
+                <span class="photo-card__img">
                   <ResponsiveImage
                     src={img.src}
                     sizes={gridImageSizes}
-                    alt={img.caption}
+                    alt=""
                   />
-                </div>
-                <figcaption class="photo-card__cap">
+                </span>
+                <span class="photo-card__cap">
                   <span>{img.caption}</span>
-                </figcaption>
-              </figure>
+                </span>
+              </button>
             </>
           ))
         }

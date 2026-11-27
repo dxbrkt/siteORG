@@ -60,7 +60,6 @@ export function initPriceCatalog() {
 
   selectPanel(panels[0].id);
   selectFromUrl();
-  direction.closest('.prices-picker').hidden = false;
   catalog.dataset.enhanced = '';
 
   const initialPanel = panels.find((panel) => `#${panel.id}` === location.hash);

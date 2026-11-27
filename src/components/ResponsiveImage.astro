@@ -9,9 +9,15 @@ interface Props {
   widths?: number[];
   class?: string;
   priority?: boolean;
+  priorityInViewport?: boolean;
 }
 
-const { src, widths = [320, 480, 768, 1024], ...attributes } = Astro.props;
+const {
+  src,
+  widths = [320, 480, 768, 1024],
+  priorityInViewport = false,
+  ...attributes
+} = Astro.props;
 const image = imageAsset(src);
 const width = Math.min(image.width, Math.max(...widths));
 ---
@@ -21,5 +27,55 @@ const width = Math.min(image.width, Math.max(...widths));
   width={width}
   widths={widths}
   format="webp"
+  data-viewport-loading={attributes.priority
+    ? undefined
+    : priorityInViewport
+      ? 'high'
+      : 'auto'}
   {...attributes}
 />
+
+<script>
+  const images = document.querySelectorAll<HTMLImageElement>(
+    'img[data-viewport-loading]',
+  );
+
+  if (images.length) {
+    let frame = 0;
+
+    function updateLoading() {
+      frame = 0;
+      // Use the first screen of the page even when the browser restores a scroll position.
+      const viewportHeight = window.innerHeight;
+      const pageOffset = window.scrollY;
+      const states = Array.from(images, (image) => {
+        const { top, bottom, width, height } = image.getBoundingClientRect();
+        const aboveFold =
+          width > 0 &&
+          height > 0 &&
+          bottom + pageOffset > 0 &&
+          top + pageOffset < viewportHeight;
+        return { image, aboveFold };
+      });
+
+      for (const { image, aboveFold } of states) {
+        const loading = aboveFold ? 'eager' : 'lazy';
+        if (image.loading !== loading) image.loading = loading;
+
+        if (image.dataset.viewportLoading === 'high') {
+          const priority = aboveFold ? 'high' : 'auto';
+          if (image.fetchPriority !== priority) image.fetchPriority = priority;
+        }
+      }
+    }
+
+    function scheduleUpdate() {
+      if (!frame) frame = requestAnimationFrame(updateLoading);
+    }
+
+    updateLoading();
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    window.addEventListener('pageshow', scheduleUpdate);
+    document.fonts.ready.then(scheduleUpdate);
+  }
+</script>

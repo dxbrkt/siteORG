@@ -1,3 +1,7 @@
+import oboronenergo from '../assets/images/clients/oboronenergo.svg';
+import seu from '../assets/images/clients/seu-fs6.png';
+import sberbank from '../assets/images/clients/spasibo-sberbank.png';
+
 export const REVIEWS = [
   {
     src: 'verified/d1e2799aea53b4ea.jpg',
@@ -6,7 +10,7 @@ export const REVIEWS = [
     quote:
       '«Высокий уровень сервиса, чёткое соблюдение сроков выполнения работ, налаженная организация работы»',
     initial: 'О',
-    logo: '/assets/images/clients/oboronenergo.svg',
+    logo: oboronenergo,
   },
   {
     src: 'verified/486148bdd3e9924c.jpg',
@@ -15,7 +19,7 @@ export const REVIEWS = [
     quote:
       '«Мы очень ценим стабильность и надёжность наших партнёрских отношений»',
     initial: 'Ф',
-    logo: '/assets/images/clients/seu-fs6.png',
+    logo: seu,
   },
   {
     src: 'verified/a003a2812dfda0d0.jpg',
@@ -24,6 +28,6 @@ export const REVIEWS = [
     quote:
       '«За относительно недолгий срок сотрудничества компания ООО «Классика-АГ» зарекомендовала себя как надёжный, исполнительный и очень гибкий партнёр»',
     initial: 'Ц',
-    logo: '/assets/images/clients/spasibo-sberbank.png',
+    logo: sberbank,
   },
 ];

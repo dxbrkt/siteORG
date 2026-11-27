@@ -63,6 +63,7 @@ const isCompanyGroup = [
                 <a
                   class={`navbar__link ${active ? 'navbar__link--active' : ''}`}
                   href={withBase(l.href)}
+                  aria-current={l.key === activeNav ? 'page' : undefined}
                 >
                   {l.label}
                 </a>
@@ -85,6 +86,7 @@ const isCompanyGroup = [
       class="navbar__hamburger"
       id="drawerOpenBtn"
       aria-expanded="false"
+      aria-controls="mobileDrawer"
       aria-label="Открыть меню"
     >
       <span></span>
@@ -95,10 +97,12 @@ const isCompanyGroup = [
 </header>
 
 <div class="navbar__backdrop" id="drawerBackdrop" aria-hidden="true"></div>
-<aside
+<div
   class="navbar__drawer"
   id="mobileDrawer"
-  aria-hidden="true"
+  role="dialog"
+  aria-modal="true"
+  inert
   aria-label="Мобильное меню"
 >
   <div class="navbar__drawer-header">
@@ -194,7 +198,7 @@ const isCompanyGroup = [
       >Рассчитать стоимость</a
     >
   </div>
-</aside>
+</div>
 
 <script>
   import { initNavigation } from '../scripts/navigation';

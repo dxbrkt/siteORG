@@ -37,23 +37,23 @@ import { CERTIFICATES } from '../data/certificates';
       </p>
       <div class="docs-grid fade-up">
         {
-          CERTIFICATES.map((c) => (
+          CERTIFICATES.map((c, index) => (
             <>
               <article class="doc-card">
-                <div
+                <button
+                  type="button"
                   class="doc-card__scan js-lightbox-item"
                   data-src={imageAsset(c.src).src}
                   data-caption={`${c.code} — ${c.title}`}
-                  tabindex="0"
-                  role="button"
                 >
                   <ResponsiveImage
                     src={c.src}
                     sizes="190px"
+                    priorityInViewport={index === 0}
                     widths={[192, 384, 576]}
                     alt={c.title}
                   />
-                </div>
+                </button>
                 <div class="doc-card__body">
                   <div class="doc-card__meta">
                     <>

@@ -472,7 +472,7 @@
     display: none;
   }
 
-  .prices-picker {
+  .prices-catalog[data-enhanced] .prices-picker {
     display: block;
   }
 
@@ -516,6 +516,23 @@
     align-items: center;
     min-height: 44px;
     margin-top: 4px;
+  }
+}
+
+@media (max-width: 760px) and (scripting: enabled) {
+  .prices-directions {
+    display: none;
+  }
+
+  .prices-picker {
+    display: block;
+  }
+}
+
+@media (scripting: none) {
+  .estimate-layout,
+  .prices-table [data-estimate-item] {
+    display: none;
   }
 }
 

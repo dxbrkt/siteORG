@@ -77,25 +77,24 @@ import { PORTFOLIO_ITEMS } from '../data/portfolio';
         {
           PORTFOLIO_ITEMS.map((item) => (
             <>
-              <figure
+              <button
+                type="button"
                 class="photo-card js-lightbox-item"
                 data-category={item.cat}
                 data-src={imageAsset(item.src).src}
                 data-caption={item.title}
-                tabindex="0"
-                role="button"
               >
-                <div class="photo-card__img">
+                <span class="photo-card__img">
                   <ResponsiveImage
                     src={item.src}
-                    alt={item.title}
+                    alt=""
                     sizes={gridImageSizes}
                   />
-                </div>
-                <figcaption class="photo-card__cap">
+                </span>
+                <span class="photo-card__cap">
                   <strong>{item.title}</strong>
-                </figcaption>
-              </figure>
+                </span>
+              </button>
             </>
           ))
         }

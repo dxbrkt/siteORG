@@ -129,10 +129,6 @@
   min-height: auto;
   border-radius: 0;
 }
-.services-grid__header-img,
-.services-grid__header-overlay {
-  display: none;
-}
 .services-grid__header-content {
   position: relative;
   padding: 0 0 26px;

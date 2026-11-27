@@ -11,21 +11,49 @@ export function initNavigation() {
   const closeBtn = document.getElementById('drawerCloseBtn');
   const backdrop = document.getElementById('drawerBackdrop');
   const drawer = document.getElementById('mobileDrawer');
+  const mobileViewport = window.matchMedia('(max-width: 920px)');
+  const background = [
+    navbar,
+    document.getElementById('main'),
+    document.querySelector('body > footer'),
+    document.querySelector('.skip-link'),
+  ];
+  let inertBackground = [];
+  let originalOverflow = '';
 
   function setDrawerOpen(open) {
     if (!drawer || !backdrop || !openBtn) return;
+    if (open === drawer.classList.contains('navbar__drawer--open')) return;
     drawer.classList.toggle('navbar__drawer--open', open);
     backdrop.classList.toggle('navbar__backdrop--open', open);
     openBtn.classList.toggle('navbar__hamburger--open', open);
     openBtn.setAttribute('aria-expanded', String(open));
-    drawer.setAttribute('aria-hidden', String(!open));
     drawer.inert = !open;
-    if (open) closeBtn?.focus();
-    else openBtn.focus();
-    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      closeBtn?.focus();
+      inertBackground = background.filter(
+        (element) => element && !element.inert,
+      );
+      inertBackground.forEach((element) => {
+        element.inert = true;
+      });
+      originalOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+    } else {
+      inertBackground.forEach((element) => {
+        element.inert = false;
+      });
+      const focusTarget = mobileViewport.matches
+        ? openBtn
+        : navbar?.querySelector('.navbar__logo');
+      focusTarget?.focus();
+      document.body.style.overflow = originalOverflow;
+    }
   }
 
-  if (drawer) drawer.inert = true;
+  mobileViewport.addEventListener('change', (event) => {
+    if (!event.matches) setDrawerOpen(false);
+  });
   document.addEventListener('keydown', (event) => {
     if (!drawer?.classList.contains('navbar__drawer--open')) return;
     if (event.key === 'Escape') setDrawerOpen(false);

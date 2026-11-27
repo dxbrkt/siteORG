@@ -1,6 +1,5 @@
 ---
 import ResponsiveImage from './ResponsiveImage.astro';
-import { gridImageSizes } from '../lib/images';
 import { withBase } from '../lib/urls';
 import { CALM_BADGES } from '../data/service-labels';
 import type { Service } from '../data/services';
@@ -9,12 +8,14 @@ interface Props {
 }
 const { service: s } = Astro.props;
 const badge = CALM_BADGES[s.slug] || 'Клининг';
+const cardImageSizes =
+  '(max-width: 620px) calc(100vw - 40px), (max-width: 960px) calc(50vw - 42px), (max-width: 1264px) calc((100vw - 104px) / 3), 387px';
 ---
 
 <div class="fade-up">
   <article class="service-card">
     <div class="service-card__photo">
-      <ResponsiveImage src={s.cardImage} sizes={gridImageSizes} alt={s.title} />
+      <ResponsiveImage src={s.cardImage} sizes={cardImageSizes} alt={s.title} />
       <div class="service-card__gradient"></div>
       <div class="service-card__body">
         <span class="service-card__badge">{badge}</span>

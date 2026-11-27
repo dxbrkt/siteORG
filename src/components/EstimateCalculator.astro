@@ -16,7 +16,7 @@ const estimateUrl = withBase('/kontakty/?service=free-estimate#estimate');
         >.
       </p>
     </noscript>
-    <div class="estimate-layout" hidden>
+    <div class="estimate-layout">
       <form id="estimateForm">
         <div class="estimate-fields">
           <div class="estimate-field">
@@ -90,7 +90,8 @@ const estimateUrl = withBase('/kontakty/?service=free-estimate#estimate');
           class="prices-text-link estimate-mobile-link"
           id="estimateMobileLink"
           href="#estimate-summary"
-          hidden></a>
+          hidden>К смете</a
+        >
         <p class="prices-visually-hidden" id="estimateStatus" role="status"></p>
       </form>
 
@@ -98,7 +99,6 @@ const estimateUrl = withBase('/kontakty/?service=free-estimate#estimate');
         class="estimate-sheet"
         id="estimate-summary"
         aria-labelledby="estimateSummaryHeading"
-        tabindex="-1"
       >
         <div class="estimate-sheet__head">
           <h3 id="estimateSummaryHeading">Предварительная смета</h3>

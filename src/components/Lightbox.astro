@@ -7,7 +7,6 @@ import '../styles/lightbox.css';
     type="button"
     class="lightbox__close"
     id="lightboxClose"
-    autofocus
     aria-label="Закрыть">&times;</button
   >
   <button
@@ -17,8 +16,12 @@ import '../styles/lightbox.css';
     aria-label="Назад">&#8592;</button
   >
   <figure class="lightbox__figure">
-    <img alt="" id="lightboxImg" class="lightbox__img" />
-    <figcaption id="lightboxCaption" class="lightbox__caption"></figcaption>
+    <figcaption
+      id="lightboxCaption"
+      class="lightbox__caption"
+      aria-live="polite"
+    >
+    </figcaption>
   </figure>
   <button
     type="button"

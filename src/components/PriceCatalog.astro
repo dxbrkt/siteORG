@@ -56,7 +56,7 @@ const catalog = SERVICES.map((service) => {
     </ul>
   </nav>
 
-  <div class="prices-picker" hidden>
+  <div class="prices-picker">
     <label for="priceDirection">Направление</label>
     <select id="priceDirection">
       {
@@ -112,7 +112,6 @@ const catalog = SERVICES.map((service) => {
                         href="#calculator"
                         data-estimate-item={item.id}
                         aria-label={`Рассчитать «${name}»`}
-                        hidden
                       >
                         Рассчитать <span aria-hidden="true">→</span>
                       </a>

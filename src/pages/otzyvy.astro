@@ -33,23 +33,23 @@ import { REVIEWS } from '../data/reviews';
     <div class="clean-section__inner">
       <div class="letters-grid fade-up">
         {
-          REVIEWS.map((r) => (
+          REVIEWS.map((r, index) => (
             <>
               <article class="letter-card">
-                <div
+                <button
+                  type="button"
                   class="letter-card__scan js-lightbox-item"
                   data-src={imageAsset(r.src).src}
                   data-caption={`${r.org} — ${r.role}`}
-                  tabindex="0"
-                  role="button"
                 >
                   <ResponsiveImage
                     src={r.src}
                     sizes="190px"
+                    priorityInViewport={index === 0}
                     widths={[192, 384]}
                     alt={`Отзыв ${r.org}`}
                   />
-                </div>
+                </button>
                 <div>
                   <h2 class="letter-card__org">{r.org}</h2>
                   <div class="letter-card__role">{r.role}</div>

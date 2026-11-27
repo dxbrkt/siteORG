@@ -286,7 +286,6 @@ export function initCalculator() {
   for (const link of document.querySelectorAll('[data-estimate-item]')) {
     const selection = items.get(link.dataset.estimateItem);
     if (!selection) continue;
-    link.hidden = false;
     link.addEventListener('click', (event) => {
       if (
         event.button !== 0 ||
@@ -309,6 +308,4 @@ export function initCalculator() {
       quantity.focus({ preventScroll: true });
     });
   }
-
-  form.closest('.estimate-layout').hidden = false;
 }
