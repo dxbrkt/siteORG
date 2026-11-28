@@ -66,6 +66,9 @@ const isCompanyGroup = [
                   aria-current={l.key === activeNav ? 'page' : undefined}
                 >
                   {l.label}
+                  {active && (
+                    <span class="navbar__indicator" aria-hidden="true" />
+                  )}
                 </a>
               </li>
             </>

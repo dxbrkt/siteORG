@@ -73,9 +73,43 @@
   font-size: 13px;
 }
 .navbar__link--active {
+  position: relative;
   background: transparent;
   border-radius: 0;
-  box-shadow: inset 0 -2px #537c5e;
+}
+.navbar__indicator {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: #537c5e;
+  pointer-events: none;
+}
+@media (width > 920px) and (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  /* Animate the underline while the page content switches immediately. */
+  :root {
+    view-transition-name: none;
+  }
+
+  .navbar__indicator {
+    view-transition-name: nav-indicator;
+  }
+
+  ::view-transition-group(nav-indicator) {
+    animation-duration: 200ms;
+    animation-timing-function: ease-out;
+  }
+
+  ::view-transition-old(nav-indicator) {
+    display: none;
+  }
+
+  ::view-transition-new(nav-indicator) {
+    animation: none;
+  }
 }
 .navbar--scrolled {
   box-shadow: 0 2px 14px #1431290d;
