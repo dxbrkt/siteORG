@@ -248,6 +248,11 @@ export function initCalculator() {
   }
 
   direction.addEventListener('change', selectDirection);
+  const requestedService = new URLSearchParams(location.search).get('service');
+  if (directions.has(requestedService)) {
+    direction.value = requestedService;
+    selectDirection();
+  }
   group.addEventListener('change', selectGroup);
   work.addEventListener('change', selectWork);
   quantity.addEventListener('input', updatePreview);

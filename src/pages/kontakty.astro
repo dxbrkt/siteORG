@@ -208,6 +208,12 @@ const contactIconProps = { size: 22, 'stroke-width': 1.5, 'aria-hidden': true };
 </style>
 
 <script>
+  import { calculatorUrl } from '../lib/urls';
   import { initContactForm } from '../scripts/contact-form';
-  initContactForm();
+
+  if (location.hash === '#estimate' && !location.search) {
+    location.replace(calculatorUrl());
+  } else {
+    initContactForm();
+  }
 </script>

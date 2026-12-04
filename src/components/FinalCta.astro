@@ -1,16 +1,13 @@
 ---
 import ResponsiveImage from './ResponsiveImage.astro';
 import { halfWidthImageSizes } from '../lib/images';
-import { withBase } from '../lib/urls';
+import { calculatorUrl } from '../lib/urls';
 import Icon from '../components/Icon.astro';
 interface Props {
   photoSrc?: string;
   serviceQuery?: string;
 }
-const { photoSrc = 'works/work-04.jpg', serviceQuery = '' } = Astro.props;
-const contactHref = serviceQuery
-  ? `/kontakty/?service=${encodeURIComponent(serviceQuery)}#estimate`
-  : '/kontakty/#estimate';
+const { photoSrc = 'works/work-04.jpg', serviceQuery } = Astro.props;
 ---
 
 <section class="final-cta">
@@ -25,12 +22,12 @@ const contactHref = serviceQuery
     <div class="final-cta__content">
       <h2 class="final-cta__heading">Готовы к чистоте на вашем объекте?</h2>
       <p class="final-cta__text">
-        Профессиональная уборка помещений в Москве и области. Обсудите состав
-        работ и расчёт стоимости со специалистом компании:
+        Посмотрите цены на уборку в Москве и области и рассчитайте
+        предварительную стоимость онлайн.
       </p>
       <div class="final-cta__actions">
-        <a class="button button--cta-lg" href={withBase(contactHref)}>
-          <span class="button__label">Получить расчёт</span>
+        <a class="button button--cta-lg" href={calculatorUrl(serviceQuery)}>
+          <span class="button__label">Рассчитать стоимость</span>
         </a>
         <span class="final-cta__or"
           >или позвоните <a class="final-cta__phone" href="tel:+74959337496"

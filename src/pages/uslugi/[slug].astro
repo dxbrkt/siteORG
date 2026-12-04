@@ -8,7 +8,7 @@ import {
 } from '../../lib/images';
 import Lightbox from '../../components/Lightbox.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { withBase } from '../../lib/urls';
+import { calculatorUrl, withBase } from '../../lib/urls';
 import FinalCta from '../../components/FinalCta.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import Icon from '../../components/Icon.astro';
@@ -87,9 +87,7 @@ const related = SERVICES.filter((s) => s.slug !== service.slug).slice(0, 3);
         <div class="service-detail__actions">
           <a
             class="button button--cta"
-            href={withBase(
-              `/kontakty/?service=${encodeURIComponent(service.slug)}#estimate`,
-            )}
+            href={calculatorUrl(service.slug)}
           >
             <span class="button__label">Рассчитать мой объект</span>
           </a>
