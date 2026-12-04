@@ -1,0 +1,97 @@
+---
+import { withBase } from '../lib/urls';
+---
+
+<aside
+  class="cookie-notice"
+  aria-labelledby="cookie-notice-title"
+  data-cookie-path={withBase('/')}
+  hidden
+>
+  <span class="cookie-notice__icon" aria-hidden="true">🍪</span>
+  <div>
+    <h2 id="cookie-notice-title">Файлы cookie</h2>
+    <p>Мы используем файлы cookie, чтобы запомнить ваш выбор.</p>
+  </div>
+  <button class="button button--cta" type="button">
+    <span class="button__label">Понятно</span>
+  </button>
+</aside>
+
+<script>
+  const notice = document.querySelector<HTMLElement>('.cookie-notice');
+  const cookieName = 'classicag_cookie_notice';
+  const isLoopback = ['localhost', '127.0.0.1', '[::1]'].includes(
+    location.hostname,
+  );
+  const preview =
+    isLoopback && new URLSearchParams(location.search).has('cookie-preview');
+  const dismissed = document.cookie
+    .split(';')
+    .some((cookie) => cookie.trim() === `${cookieName}=1`);
+
+  if (notice && (preview || !dismissed)) {
+    notice.hidden = false;
+    notice.querySelector('button')?.addEventListener('click', () => {
+      notice.hidden = true;
+      if (preview) return;
+      const maxAge = 180 * 24 * 60 * 60;
+      const secure = location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = `${cookieName}=1; Max-Age=${maxAge}; Path=${notice.dataset.cookiePath}; SameSite=Lax${secure}`;
+    });
+  }
+</script>
+
+<style>
+  .cookie-notice {
+    position: fixed;
+    z-index: 999;
+    inset-inline-end: max(16px, env(safe-area-inset-right));
+    inset-block-end: max(16px, env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    inline-size: min(520px, calc(100% - 32px));
+    padding: 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-bg);
+    box-shadow: 0 8px 24px rgb(20 49 41 / 16%);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .cookie-notice__icon {
+    display: grid;
+    place-items: center;
+    inline-size: 40px;
+    block-size: 40px;
+    font-family:
+      'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  .cookie-notice .button {
+    min-height: 44px;
+  }
+
+  .cookie-notice h2 {
+    margin-bottom: 6px;
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
+  @media (max-width: 520px) {
+    .cookie-notice {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .cookie-notice .button {
+      grid-column: 2;
+      justify-self: end;
+    }
+  }
+</style>

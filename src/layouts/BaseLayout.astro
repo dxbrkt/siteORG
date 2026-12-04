@@ -2,6 +2,7 @@
 import { Font } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import CookieNotice from '../components/CookieNotice.astro';
 import { imageAsset } from '../lib/images';
 import '../styles/global.css';
 interface Props {
@@ -45,6 +46,7 @@ const socialImage = canonical
   </head>
   <body>
     <a class="skip-link" href="#main">Перейти к содержанию</a>
+    <CookieNotice />
     <Header activeNav={activeNav} />
     <main id="main"><slot /></main>
     <Footer />

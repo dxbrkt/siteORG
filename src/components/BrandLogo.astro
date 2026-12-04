@@ -4,6 +4,7 @@ interface Props {
   dark?: boolean;
 }
 const { dark = false } = Astro.props;
+const logoUrl = withBase('/assets/images/brand-lettering.webp');
 ---
 
 {
@@ -24,12 +25,15 @@ const { dark = false } = Astro.props;
             <filter id="footer-ink" color-interpolation-filters="sRGB">
               <feColorMatrix
                 type="matrix"
-                values="0 0 0 0 .76 0 0 0 0 .86 0 0 0 0 .62 -.2126 -.7152 -.0722 0 1"
+                values="0 0 0 0 .78 0 0 0 0 .92 0 0 0 0 .52 -.2126 -.7152 -.0722 0 1"
               />
+              <feComponentTransfer>
+                <feFuncA type="linear" slope="1.4" />
+              </feComponentTransfer>
             </filter>
           </defs>
           <image
-            href={withBase('/assets/images/brand-lettering.png')}
+            href={logoUrl}
             width="1096"
             height="676"
             filter="url(#footer-ink)"
@@ -45,12 +49,15 @@ const { dark = false } = Astro.props;
             <filter id="footer-lettering" color-interpolation-filters="sRGB">
               <feColorMatrix
                 type="matrix"
-                values="0 0 0 0 .95 0 0 0 0 .96 0 0 0 0 .91 -.2126 -.7152 -.0722 0 1"
+                values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -.2126 -.7152 -.0722 0 1"
               />
+              <feComponentTransfer>
+                <feFuncA type="linear" slope="1.2" />
+              </feComponentTransfer>
             </filter>
           </defs>
           <image
-            href={withBase('/assets/images/brand-lettering.png')}
+            href={logoUrl}
             width="1096"
             height="676"
             filter="url(#footer-lettering)"
@@ -68,7 +75,7 @@ const { dark = false } = Astro.props;
           focusable="false"
         >
           <image
-            href={withBase('/assets/images/brand-lettering.png')}
+            href={logoUrl}
             width="1096"
             height="676"
           />
@@ -80,7 +87,7 @@ const { dark = false } = Astro.props;
           focusable="false"
         >
           <image
-            href={withBase('/assets/images/brand-lettering.png')}
+            href={logoUrl}
             width="1096"
             height="676"
           />

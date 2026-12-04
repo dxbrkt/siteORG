@@ -37,6 +37,7 @@ const related = SERVICES.filter((s) => s.slug !== service.slug).slice(0, 3);
       src={service.heroImage}
       sizes="100vw"
       widths={fullWidthImageWidths}
+      quality={service.heroImage === 'works/work-08.jpg' ? 68 : undefined}
       priority
       alt=""
       class="page-header__bg"
